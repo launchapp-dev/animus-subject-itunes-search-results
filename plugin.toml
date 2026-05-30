@@ -1,0 +1,64 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-itunes-search-results"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "iTunes Search API result subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-itunes-search-results"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "itunes.search_result/list",
+  "itunes.search_result/get",
+  "itunes.search_result/schema",
+  "health/check",
+]
+subject_kinds = ["itunes.search_result"]
+
+[[env]]
+key = "ITUNES_TERM"
+description = "Optional iTunes search term. Defaults to jack johnson."
+required = false
+
+[[env]]
+key = "ITUNES_COUNTRY"
+description = "Optional iTunes country code. Defaults to US."
+required = false
+
+[[env]]
+key = "ITUNES_MEDIA"
+description = "Optional iTunes media type. Defaults to music."
+required = false
+
+[[env]]
+key = "ITUNES_ENTITY"
+description = "Optional iTunes entity type. Defaults to song."
+required = false
+
+[[env]]
+key = "ITUNES_EXPLICIT"
+description = "Optional local explicitness filter such as not-explicit or explicit."
+required = false
+
+[[env]]
+key = "ITUNES_API_URL"
+description = "Optional iTunes Search API base URL. Defaults to https://itunes.apple.com."
+required = false
+
+[[env]]
+key = "ITUNES_LOCAL_QUERY"
+description = "Optional local text query applied to iTunes results after fetch."
+required = false
+
+[[env]]
+key = "ITUNES_LIMIT"
+description = "Optional maximum result count from 1 to 200. Defaults to 50."
+required = false
